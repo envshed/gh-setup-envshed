@@ -7,7 +7,7 @@ A GitHub Action that injects [Envshed](https://envshed.com) secrets into your Gi
 ```yaml
 steps:
   - uses: actions/checkout@v4
-  - uses: envshed/gh-setup-envshed@v1
+  - uses: envshed/gh-setup-envshed@v1.1.0
     with:
       token: ${{ secrets.ENVSHED_TOKEN }}
       org: my-company
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: envshed/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1.1.0
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: envshed/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1.1.0
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
@@ -79,7 +79,7 @@ jobs:
         env: [staging, production]
     steps:
       - uses: actions/checkout@v4
-      - uses: envshed/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1.1.0
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
@@ -96,7 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: envshed/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1.1.0
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
