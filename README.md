@@ -7,7 +7,7 @@ A GitHub Action that injects [Envshed](https://envshed.com) secrets into your Gi
 ```yaml
 steps:
   - uses: actions/checkout@v4
-  - uses: irbano/gh-setup-envshed@v1
+  - uses: envshed/gh-setup-envshed@v1
     with:
       token: ${{ secrets.ENVSHED_TOKEN }}
       org: my-company
@@ -17,6 +17,10 @@ steps:
 ```
 
 All secrets from the specified environment are exported as environment variables and masked in workflow logs.
+
+## Versions
+
+`@v1` always points at the latest 1.x release (today `v1.1.0`). Each new 1.x release moves the `v1` tag to its commit, so workflows on `@v1` get fixes without editing. Pin a full version such as `@v1.1.0`, or a commit SHA, if you want to choose when to update.
 
 ## Inputs
 
@@ -40,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: irbano/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
@@ -57,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: irbano/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
@@ -79,7 +83,7 @@ jobs:
         env: [staging, production]
     steps:
       - uses: actions/checkout@v4
-      - uses: irbano/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company
@@ -96,7 +100,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: irbano/gh-setup-envshed@v1
+      - uses: envshed/gh-setup-envshed@v1
         with:
           token: ${{ secrets.ENVSHED_TOKEN }}
           org: my-company

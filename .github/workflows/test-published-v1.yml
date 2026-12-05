@@ -1,0 +1,26 @@
+name: "Check: published @v1 resolves"
+
+# Runs the action the way users do (envshed/gh-setup-envshed@v1, not ./), so a missing
+# or broken v1 tag fails here. Values are masked; the job only checks they are set.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  published-v1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Envshed from the published v1 tag
+        uses: envshed/gh-setup-envshed@v1
+        with:
+          token: ${{ secrets.ENVSHED_TOKEN }}
+          org: gh-action-example
+          project: gh-action-example
+          environment: production
+
+      - name: Verify secrets are set (values masked)
+        run: |
+          for key in DATABASE_URL API_KEY NODE_ENV; do
+            if [ -z "${!key}" ]; then echo "FAIL: $key is not set"; exit 1; fi
+            echo "PASS: $key is set"
+          done
